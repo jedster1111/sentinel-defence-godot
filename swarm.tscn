@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bthpui11o6ruj"]
+
+[ext_resource type="Script" uid="uid://cg5ppnksh7h0f" path="res://swarm.gd" id="1_6c2fk"]
+
+[node name="Swarm" type="Node3D" unique_id=654406248 node_paths=PackedStringArray("target")]
+script = ExtResource("1_6c2fk")
+target = NodePath("Target")
+
+[node name="Target" type="Marker3D" parent="." unique_id=755267750]

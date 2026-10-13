@@ -1,11 +1,20 @@
 [gd_scene format=3 uid="uid://62t7n2cpot6h"]
 
+[ext_resource type="Script" uid="uid://dnoycnx017226" path="res://main.gd" id="1_7mycd"]
 [ext_resource type="PackedScene" uid="uid://cj3twjb8djf4y" path="res://ground.tscn" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://0ml7bc54rt4y" path="res://player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://dd1mfvwjd3sjr" path="res://static_box.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dxgh1xcwvkenp" path="res://enemy.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bthpui11o6ruj" path="res://swarm.tscn" id="4_lquwl"]
 
-[node name="Main" type="Node3D" unique_id=677736334]
+[sub_resource type="BoxShape3D" id="BoxShape3D_vw3q1"]
+size = Vector3(500, 1, 500)
+
+[node name="Main" type="Node3D" unique_id=677736334 node_paths=PackedStringArray("swarm_position1", "swarm_position2", "swarm")]
+script = ExtResource("1_7mycd")
+swarm_position1 = NodePath("position1")
+swarm_position2 = NodePath("position2")
+swarm = NodePath("Swarm")
 
 [node name="Player" parent="." unique_id=1014555892 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.271711, -4.7683716e-07, 0)
@@ -43,6 +52,12 @@ transform = Transform3D(1, 0, 4.4703484e-08, 0, 1.0000001, 0, -4.4703484e-08, -2
 [node name="Ground6" parent="Ground" unique_id=2013886854 instance=ExtResource("1_h2yge")]
 transform = Transform3D(1, 0, 4.4703484e-08, 0, 1.0000001, 0, -4.4703484e-08, -2.9802322e-08, 1.0000001, -19.607777, -0.5000005, 19.959717)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=1378705046]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=58728130]
+shape = SubResource("BoxShape3D_vw3q1")
+
 [node name="Environment" type="Node3D" parent="." unique_id=1976172879]
 
 [node name="StaticBox" parent="Environment" unique_id=1057362825 instance=ExtResource("2_0xm2m")]
@@ -72,74 +87,83 @@ transform = Transform3D(-2.110879, -0.34659022, 1.1415257, -0.17198303, 2.384260
 [node name="StaticBox6" parent="Environment" unique_id=304185704 instance=ExtResource("2_0xm2m")]
 transform = Transform3D(-2.4301412, -3.2553058, -1.6797123, -3.2406113, 0.9706904, 2.8071768, -1.7078907, 2.7901218, -2.9363868, 13.471315, 0.49999988, 11.228345)
 
-[node name="Enemy" parent="." unique_id=150718910 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.305146, 3.7601209, 4.418747)
+[node name="Swarm" parent="." unique_id=654406248 instance=ExtResource("4_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.360741, 4.2359915, 0)
 
-[node name="Enemy2" parent="." unique_id=2086428876 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(-0.8992157, 0, 0.43750557, 0.17319438, 0.9183075, 0.35597056, -0.40176463, 0.39586782, -0.8257565, 18.97804, 8.554865, -14.064579)
+[node name="Enemy" parent="Swarm" unique_id=150718910 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.305146, 5.715351, 5.4593887)
 
-[node name="Enemy3" parent="." unique_id=1801790582 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(0.9449159, 0, -0.3273133, 0, 1, 0, 0.3273133, 0, 0.9449159, 4.184456, 2.8717084, -0.24924469)
+[node name="Enemy2" parent="Swarm" unique_id=2086428876 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-0.8992157, 0, 0.43750557, 0.17319438, 0.9183075, 0.35597056, -0.40176463, 0.39586782, -0.8257565, 18.97804, 10.510096, -13.023937)
 
-[node name="Enemy5" parent="." unique_id=355194044 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.589303, 5.931784, 2.2627354)
+[node name="Enemy3" parent="Swarm" unique_id=1801790582 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(0.9449159, 0, -0.3273133, 0, 1, 0, 0.3273133, 0, 0.9449159, 4.184456, 4.8269386, 0.7913971)
 
-[node name="Enemy6" parent="." unique_id=1651358071 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(0.9449159, 0, -0.3273133, 0, 1, 0, 0.3273133, 0, 0.9449159, 3.4686127, 5.0433717, -2.4052563)
+[node name="Enemy5" parent="Swarm" unique_id=355194044 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.589303, 7.8870144, 3.3033752)
 
-[node name="Enemy4" parent="." unique_id=1880939001 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(-0.86602545, 0, -0.4999999, 0, 1, 0, 0.4999999, 0, -0.86602545, 4.966792, 4.484896, -14.632185)
+[node name="Enemy6" parent="Swarm" unique_id=1651358071 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(0.9449159, 0, -0.3273133, 0, 1, 0, 0.3273133, 0, 0.9449159, 3.4686127, 6.998602, -1.3646164)
 
-[node name="Enemy7" parent="." unique_id=940356190 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(1, 0, 0, 0, 0.962385, 0.27168936, 0, -0.27168936, 0.962385, 18.441841, 8.3897, 4.4640245)
+[node name="Enemy4" parent="Swarm" unique_id=1880939001 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-0.86602545, 0, -0.4999999, 0, 1, 0, 0.4999999, 0, -0.86602545, 4.966792, 6.4401264, -13.591543)
 
-[node name="Enemy8" parent="." unique_id=2106760920 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(-0.8992157, 0, 0.43750557, 0.057524495, 0.9913184, 0.11823149, -0.43370733, 0.1314829, -0.8914091, 22.114735, 7.9823675, -14.626732)
+[node name="Enemy7" parent="Swarm" unique_id=940356190 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 0.962385, 0.27168936, 0, -0.27168936, 0.962385, 18.441841, 10.344931, 5.5046654)
 
-[node name="Enemy9" parent="." unique_id=2054055763 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(0.9449159, 0, -0.3273133, 0.08892754, 0.962385, 0.25672358, 0.31500143, -0.27168936, 0.90937287, 7.32115, 6.266462, 0.21299171)
+[node name="Enemy8" parent="Swarm" unique_id=2106760920 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-0.8992157, 0, 0.43750557, 0.057524495, 0.9913184, 0.11823149, -0.43370733, 0.1314829, -0.8914091, 22.114735, 9.937599, -13.58609)
 
-[node name="Enemy10" parent="." unique_id=973366283 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(1, 0, 0, 0, 0.962385, 0.27168936, 0, -0.27168936, 0.962385, 17.725998, 9.893911, 1.7990932)
+[node name="Enemy9" parent="Swarm" unique_id=2054055763 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(0.9449159, 0, -0.3273133, 0.08892754, 0.962385, 0.25672358, 0.31500143, -0.27168936, 0.90937287, 7.32115, 8.221693, 1.2536316)
 
-[node name="Enemy11" parent="." unique_id=1473558791 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(0.9449159, 0, -0.3273133, 0.08892754, 0.962385, 0.25672358, 0.31500143, -0.27168936, 0.90937287, 6.6053066, 7.770672, -2.4519396)
+[node name="Enemy10" parent="Swarm" unique_id=973366283 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 0.962385, 0.27168936, 0, -0.27168936, 0.962385, 17.725998, 11.849142, 2.839737)
 
-[node name="Enemy12" parent="." unique_id=161002997 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(-0.86602545, 0, -0.4999999, 0.13584465, 0.962385, -0.2352899, 0.4811924, -0.27168936, -0.8334499, 8.103486, 3.9112778, -14.06722)
+[node name="Enemy11" parent="Swarm" unique_id=1473558791 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(0.9449159, 0, -0.3273133, 0.08892754, 0.962385, 0.25672358, 0.31500143, -0.27168936, 0.90937287, 6.6053066, 9.725903, -1.4112968)
 
-[node name="Enemy13" parent="." unique_id=1272845800 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(-0.80018604, 0, -0.59975183, 0, 1, 0, 0.59975183, 0, -0.80018604, 3.909855, 6.4507003, -5.373369)
+[node name="Enemy12" parent="Swarm" unique_id=161002997 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-0.86602545, 0, -0.4999999, 0.13584465, 0.962385, -0.2352899, 0.4811924, -0.27168936, -0.8334499, 8.103486, 5.8665085, -13.026577)
 
-[node name="Enemy14" parent="." unique_id=278610555 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(0.9604989, -0.23742245, 0.14516312, 0.17319438, 0.9183075, 0.35597056, -0.21781984, -0.31676787, 0.9231535, 12.056264, 11.245444, 11.619555)
+[node name="Enemy13" parent="Swarm" unique_id=1272845800 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-0.80018604, 0, -0.59975183, 0, 1, 0, 0.59975183, 0, -0.80018604, 3.909855, 8.405931, -4.3327274)
 
-[node name="Enemy15" parent="." unique_id=354831004 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(-0.9524153, 0, -0.30480352, 0, 1, 0, 0.30480352, 0, -0.9524153, 15.608112, 5.562288, -8.307761)
+[node name="Enemy14" parent="Swarm" unique_id=278610555 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(0.9604989, -0.23742245, 0.14516312, 0.17319438, 0.9183075, 0.35597056, -0.21781984, -0.31676787, 0.9231535, 12.056264, 13.200676, 12.660194)
 
-[node name="Enemy16" parent="." unique_id=44652678 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(-0.80018604, 0, -0.59975183, 0, 1, 0, 0.59975183, 0, -0.80018604, 5.775734, 8.622364, -4.0774865)
+[node name="Enemy15" parent="Swarm" unique_id=354831004 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-0.9524153, 0, -0.30480352, 0, 1, 0, 0.30480352, 0, -0.9524153, 15.608112, 7.517519, -7.2671204)
 
-[node name="Enemy17" parent="." unique_id=532437302 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(-0.9524153, 0, -0.30480352, 0, 1, 0, 0.30480352, 0, -0.9524153, 17.473991, 7.7339516, -7.011879)
+[node name="Enemy16" parent="Swarm" unique_id=44652678 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-0.80018604, 0, -0.59975183, 0, 1, 0, 0.59975183, 0, -0.80018604, 5.775734, 10.577595, -3.0368443)
 
-[node name="Enemy18" parent="." unique_id=53264138 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(0.39310563, 0, 0.9194933, 0, 1, 0, -0.9194933, 0, 0.39310563, 23.608292, 7.175476, 3.670474)
+[node name="Enemy17" parent="Swarm" unique_id=532437302 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-0.9524153, 0, -0.30480352, 0, 1, 0, 0.30480352, 0, -0.9524153, 17.473991, 9.689182, -5.971237)
 
-[node name="Enemy19" parent="." unique_id=1296812895 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(-0.80018604, 0.1629462, -0.5771922, 0, 0.962385, 0.27168936, 0.59975183, 0.21740203, -0.77008706, 1.3727608, 11.080279, -3.528361)
+[node name="Enemy18" parent="Swarm" unique_id=53264138 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(0.39310563, 0, 0.9194933, 0, 1, 0, -0.9194933, 0, 0.39310563, 23.608292, 9.130707, 4.711117)
 
-[node name="Enemy20" parent="." unique_id=26251260 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(0.9796566, -0.07885712, 0.18453836, 0.0575245, 0.99131835, 0.11823149, -0.19225973, -0.1052108, 0.97568786, 9.883478, 10.672947, 13.950622)
+[node name="Enemy19" parent="Swarm" unique_id=1296812895 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-0.80018604, 0.1629462, -0.5771922, 0, 0.962385, 0.27168936, 0.59975183, 0.21740203, -0.77008706, 1.3727608, 13.035511, -2.4877205)
 
-[node name="Enemy21" parent="." unique_id=267189760 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(-0.9450312, 0.16294621, -0.28348652, 0.08892755, 0.962385, 0.25672358, 0.3146553, 0.21740203, -0.9239742, 12.820946, 8.957041, -6.7963986)
+[node name="Enemy20" parent="Swarm" unique_id=26251260 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(0.9796566, -0.07885712, 0.18453836, 0.0575245, 0.99131835, 0.11823149, -0.19225973, -0.1052108, 0.97568786, 9.883478, 12.628178, 14.991264)
 
-[node name="Enemy22" parent="." unique_id=494774062 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(-0.80018604, 0.1629462, -0.5771922, 0, 0.962385, 0.27168936, 0.59975183, 0.21740203, -0.77008706, 3.5438652, 12.584491, -1.8252487)
+[node name="Enemy21" parent="Swarm" unique_id=267189760 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-0.9450312, 0.16294621, -0.28348652, 0.08892755, 0.962385, 0.25672358, 0.3146553, 0.21740203, -0.9239742, 12.820946, 10.9122715, -5.7557564)
 
-[node name="Enemy23" parent="." unique_id=602307798 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(-0.9450312, 0.16294621, -0.28348652, 0.08892755, 0.962385, 0.25672358, 0.3146553, 0.21740203, -0.9239742, 14.992052, 10.461251, -5.093286)
+[node name="Enemy22" parent="Swarm" unique_id=494774062 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-0.80018604, 0.1629462, -0.5771922, 0, 0.962385, 0.27168936, 0.59975183, 0.21740203, -0.77008706, 3.5438652, 14.539722, -0.78460693)
 
-[node name="Enemy24" parent="." unique_id=743959757 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(0.40438545, 0.16294621, 0.89995605, 0.13584465, 0.962385, -0.23528992, -0.9044438, 0.21740207, 0.36703914, 20.759514, 6.601857, 5.099635)
+[node name="Enemy23" parent="Swarm" unique_id=602307798 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-0.9450312, 0.16294621, -0.28348652, 0.08892755, 0.962385, 0.25672358, 0.3146553, 0.21740203, -0.9239742, 14.992052, 12.416481, -4.0526447)
+
+[node name="Enemy24" parent="Swarm" unique_id=743959757 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(0.40438545, 0.16294621, 0.89995605, 0.13584465, 0.962385, -0.23528992, -0.9044438, 0.21740207, 0.36703914, 20.759514, 8.557087, 6.140278)
+
+[node name="position1" type="Marker3D" parent="." unique_id=2122041203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.288623, 1.7206421, 0)
+
+[node name="position2" type="Marker3D" parent="." unique_id=2029988470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.660847, 12.436558, 0)
