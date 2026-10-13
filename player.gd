@@ -17,7 +17,9 @@ func _ready() -> void:
 # 		get_tree().quit()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
+
+
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and event is InputEventMouseButton:
 			if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 					Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			return
@@ -36,4 +38,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event.is_action_pressed("ui_cancel"):
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		return
+
+	if event.is_action_pressed("shoot"):
+		print("Bang")
+		return
