@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://0ml7bc54rt4y"]
+
+[ext_resource type="Script" uid="uid://bcwgbf2lkj6pr" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vw3q1"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vw3q1"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1014555892 node_paths=PackedStringArray("head")]
+collision_layer = 2
+script = ExtResource("1_4flbx")
+head = NodePath("Head")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=263376523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_vw3q1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1721962979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_vw3q1")
+
+[node name="Head" type="Node3D" parent="." unique_id=1787332505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1109292515]
+fov = 90.0
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="Head/Camera3D" unique_id=258453556]
+update_mode = 1
