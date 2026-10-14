@@ -29,6 +29,10 @@ const TOO_SMALL_FLOAT := 0.001
 @export var containment_strength: float = 3
 @export var max_containment_acceleration: float = 20
 
+var was_shot := false
+var shot_impact_direction := Vector3.ZERO
+@export var shot_reaction_velocity: float = 35
+
 var has_target: bool = false
 var target: Vector3 = Vector3.ZERO # global space
 
@@ -49,6 +53,11 @@ func _physics_process(_delta: float) -> void:
 
   velocity += (forward_acceleration + steering_acceleration) * _delta
   velocity = velocity.limit_length(max_speed)
+
+  if was_shot:
+    was_shot = false
+    velocity += shot_impact_direction * shot_reaction_velocity
+
 
   if velocity.length_squared() > TOO_SMALL_FLOAT:
     look_at(global_position + velocity)
@@ -145,3 +154,8 @@ func _calculate_containment_acceleration() -> Vector3:
     var excess_distance := distance - containment_radius
 
     return ((offset / distance) * excess_distance * containment_strength).limit_length(max_containment_acceleration)
+
+func handle_shot(in_shot_impact_direction: Vector3) -> void:
+  print("Ah you shot me!", name)
+  was_shot = true
+  shot_impact_direction = in_shot_impact_direction

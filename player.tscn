@@ -6,10 +6,11 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_vw3q1"]
 
-[node name="Player" type="CharacterBody3D" unique_id=1014555892 node_paths=PackedStringArray("head")]
+[node name="Player" type="CharacterBody3D" unique_id=1014555892 node_paths=PackedStringArray("head", "camera")]
 collision_layer = 2
 script = ExtResource("1_4flbx")
 head = NodePath("Head")
+camera = NodePath("Head/Camera3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=263376523]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -24,9 +25,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1109292515]
 fov = 90.0
-
-[node name="ReflectionProbe" type="ReflectionProbe" parent="Head/Camera3D" unique_id=258453556]
-update_mode = 1
 
 [node name="Control" type="Control" parent="." unique_id=1992419481]
 layout_mode = 3
